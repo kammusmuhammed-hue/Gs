@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="tr" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"/>
+  <title>BEDAVA TAKPÇ</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+    body {
+      background: #ffffff;
+      color: #000;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+    /* Hamburger */
+    .hamburger {
+      position: fixed;
+      top: 10px;
+      left: 10px;
+      z-index: 1001;
+      font-size: 32px;
+      color: #000;
+      cursor: pointer;
+      padding: 8px 12px;
+      background: rgba(255,255,255,0.8);
+      border-radius: 6px;
+    }
+    /* Sidebar (dil kaldrld, bo veya copyright için brakld) */
+    .sidebar {
+      position: fixed;
+      top: 0;
+      left: -300px;
+      width: 300px;
+      height: 100%;
+      background: #f8f8f8;
+      transition: left 0.35s ease;
+      z-index: 1000;
+      padding: 60px 20px 20px;
+    }
+    .sidebar.open {
+      left: 0;
+    }
+    .copyright {
+      font-size: 14px;
+      color: #666;
+      text-align: center;
+      margin-top: 30px;
+    }
+    /* Ana içerik */
+    .container {
+      padding: 90px 20px 40px;
+      text-align: center;
+    }
+    .insta-logo {
+      width: 120px;
+      height: auto;
+      margin-bottom: 40px;
+    }
+    .title {
+      font-size: 42px;
+      font-weight: bold;
+      color: #ff0033; /* Instagram krmzs tonu */
+      letter-spacing: 1px;
+      margin-bottom: 50px;
+    }
+    .input-box {
+      background: #f0f0f0;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      padding: 16px 18px;
+      margin: 0 auto 25px;
+      max-width: 380px;
+      font-size: 17px;
+      color: #000;
+      position: relative;
+    }
+    input {
+      background: transparent;
+      border: none;
+      outline: none;
+      color: #000;
+      width: 100%;
+      font-size: 17px;
+    }
+    input::placeholder {
+      color: #888;
+    }
+    .options {
+      max-width: 380px;
+      margin: 35px auto;
+      text-align: left;
+    }
+    .option-label {
+      display: flex;
+      align-items: center;
+      margin: 18px 0;
+      font-size: 18px;
+      color: #333;
+    }
+    input[type="radio"] {
+      width: 22px;
+      height: 22px;
+      margin-right: 12px;
+      accent-color: #ff0033;
+    }
+    .login-btn {
+      background: #0066ff;
+      color: #fff;
+      border: none;
+      padding: 18px;
+      font-size: 20px;
+      font-weight: bold;
+      border-radius: 50px;
+      width: 100%;
+      max-width: 380px;
+      margin: 45px auto 30px;
+      cursor: pointer;
+    }
+    .meta {
+      font-size: 14px;
+      color: #777;
+      margin-top: 20px;
+    }
+    /* Beyaz ekran (zaten beyaz arka plan ama tam ekran beyaz için) */
+    #white-screen {
+      position: fixed;
+      inset: 0;
+      background: #ffffff;
+      z-index: 2000;
+      display: none;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Hamburger -->
+  <div class="hamburger" onclick="document.getElementById('sidebar').classList.toggle('open')"></div>
+
+  <!-- Sidebar (dil yok, sadece copyright) -->
+  <div class="sidebar" id="sidebar">
+    <div class="copyright">Tüm haklar gizlidir ;)</div>
+  </div>
+
+  <!-- Ana içerik -->
+  <div class="container">
+    <!-- Instagram logosu (gradient versiyon, resmi gibi) -->
+    <img src="https://www.edigitalagency.com.au/wp-content/uploads/new-Instagram-logo-png.png" alt="Instagram" class="insta-logo">
+
+    <div class="title">BEDAVA TAKPÇ</div>
+
+    <div class="input-box">
+      <input type="text" placeholder="Numara veya e-posta">
+    </div>
+
+    <div class="options">
+      <label class="option-label">
+        <input type="radio" name="followers" value="1000" checked> 1000 takipçi
+      </label>
+      <label class="option-label">
+        <input type="radio" name="followers" value="3000"> 3000 takipçi
+      </label>
+      <label class="option-label">
+        <input type="radio" name="followers" value="5000"> 5000 takipçi
+      </label>
+      <label class="option-label">
+        <input type="radio" name="followers" value="7000"> 7000 takipçi
+      </label>
+      <label class="option-label">
+        <input type="radio" name="followers" value="10000"> 10000 takipçi
+      </label>
+    </div>
+
+    <button class="login-btn" onclick="document.getElementById('white-screen').style.display='block'">Log in</button>
+
+    <div class="meta"> Meta</div>
+  </div>
+
+  <!-- Beyaz ekran -->
+  <div id="white-screen"></div>
+
+</body>
+</html>
